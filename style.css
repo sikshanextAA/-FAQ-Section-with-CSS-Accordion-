@@ -1,0 +1,133 @@
+/* --- Google Fonts: Poppins --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* --- CSS Variables --- */
+:root {
+    --primary-color: #007bff;
+    --primary-light: #e6f2ff;
+    --text-dark: #2c3e50;
+    --text-light: #5a6a7a;
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --border-color: #e9ecef;
+}
+
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    width: 100%;
+}
+
+/* --- Section Header --- */
+.faq-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.faq-header h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.faq-header p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+}
+
+/* --- Accordion Container --- */
+.faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- Individual FAQ Item (<details> tag) --- */
+.faq-item {
+    background-color: var(--card-bg);
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    overflow: hidden; /* Important for the smooth animation */
+    transition: box-shadow 0.3s ease;
+}
+
+.faq-item:hover {
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* --- The Question/Header (<summary> tag) --- */
+.faq-question {
+    padding: 20px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none; /* Removes the default triangle marker */
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+/* Hides the default marker in Webkit browsers */
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+.faq-question:hover {
+    background-color: #f8f9fa;
+}
+
+/* --- Icon Styling --- */
+.icon-toggle {
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease-in-out;
+}
+
+/* --- The Answer --- */
+.faq-answer {
+    padding: 0 20px 20px 20px;
+    color: var(--text-light);
+    line-height: 1.7;
+    /* The animation magic! */
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), 
+                padding 0.4s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+.faq-answer p {
+    margin: 0;
+}
+
+/* --- Open State Styling --- */
+.faq-item[open] > .faq-question {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.faq-item[open] .icon-toggle {
+    transform: rotate(180deg);
+}
+
+.faq-item[open] .faq-answer {
+    /* Set a max-height large enough to contain the content */
+    max-height: 500px; 
+}
